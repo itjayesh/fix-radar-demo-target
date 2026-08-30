@@ -60,6 +60,15 @@ def average_endpoint():
     return jsonify({"average": average_amount(amounts)})
 
 
+@app.route("/expenses/total")
+def total_endpoint():
+    conn = get_db()
+    rows = conn.execute("SELECT amount FROM expenses").fetchall()
+    conn.close()
+    amounts = [r["amount"] for r in rows]
+    return jsonify({"total": sum(amounts)})
+
+
 if __name__ == "__main__":
     init_db()
     app.run(debug=True)
