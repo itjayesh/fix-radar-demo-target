@@ -63,10 +63,9 @@ def average_endpoint():
 @app.route("/expenses/total")
 def total_endpoint():
     conn = get_db()
-    rows = conn.execute("SELECT amount FROM expenses").fetchall()
+    row = conn.execute("SELECT COALESCE(SUM(amount), 0) AS total FROM expenses").fetchone()
     conn.close()
-    amounts = [r["amount"] for r in rows]
-    return jsonify({"total": sum(amounts)})
+    return jsonify({"total": row["total"]})
 
 
 if __name__ == "__main__":
